@@ -1,0 +1,66 @@
+# mission.md — 项目使命（只读宪法）
+#
+# 这个文件是 OpenHarness-For-Codex 模式的核心。
+# 一旦填写完成，Agent 和 Codex 都不应修改它。
+# 它是所有决策的参照基准。
+#
+# 使用方式：
+#   cp templates/mission.md.example mission.md
+#   编辑填入你的需求，然后对 Agent 说：
+#   "读取 mission.md，按 playbook.md 执行开发任务"
+
+## 项目名称
+
+[项目名称]
+
+## 你的角色
+
+**你（Agent）是产品负责人和验证者。**
+**Codex 是执行者（写代码的手）。**
+
+你负责：读需求 → 设计架构 → 构造 Prompt → 调用 Codex → 验证结果 → 迭代
+Codex 负责：按 Prompt 写代码，不决策业务逻辑
+
+## 项目目标
+
+[用 2-4 句话描述要构建什么，面向谁，解决什么问题]
+
+## 技术栈
+
+- 语言：[e.g., Python 3.12]
+- 框架：[e.g., FastAPI]
+- 数据库：[e.g., SQLite]
+- 部署：[e.g., Docker]
+
+## 核心功能列表
+
+1. [功能 1] — [验收标准]
+2. [功能 2] — [验收标准]
+3. [功能 3] — [验收标准]
+
+## 非功能需求
+
+- 性能：[e.g., 接口 P99 < 500ms]
+- 测试覆盖：[e.g., 核心逻辑单测覆盖 > 80%]
+- 文档：[e.g., README 包含启动说明]
+
+## 目标迭代轮次
+
+[e.g., 5 轮迭代后验证通过即为完成]
+
+## 启动/验证命令
+
+```bash
+# 启动服务
+[e.g., uvicorn src.main:app --reload]
+
+# 运行测试
+[e.g., pytest tests/ -v]
+
+# 健康检查
+[e.g., curl http://localhost:8000/health]
+```
+
+## 代码输出目录
+
+所有代码写入 `project_src/` 目录（Codex 的工作区）。

@@ -1,0 +1,41 @@
+# eval_criteria.md — 验证标准
+#
+# harness_eval.py 从此文件自动解析检查项。
+# 填写后运行：python3 scripts/harness_eval.py --all
+
+## HTTP 健康检查
+
+以下接口必须返回 2xx：
+
+```
+http://localhost:8000/health
+http://localhost:8000/api/v1/ping
+```
+
+## 测试命令
+
+以下命令必须返回退出码 0：
+
+```bash
+pytest tests/ -v --tb=short
+```
+
+## 必须存在的文件
+
+- `project_src/src/main.py`
+- `project_src/requirements.txt`
+- `project_src/README.md`
+- `project_src/tests/test_health.py`
+
+## 日志文件
+
+log file: logs/service.log
+
+## 验收标准（Agent 手动验证）
+
+以下项目需要 Agent 在每轮迭代后主观判断：
+
+- [ ] 核心功能按需求正常工作
+- [ ] 接口返回格式符合文档
+- [ ] 错误情况有合理的错误信息
+- [ ] 代码结构清晰，无明显重复

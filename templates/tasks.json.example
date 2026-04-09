@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": "task-001",
+      "name": "搭建项目基础结构",
+      "description": "创建项目目录结构，初始化依赖管理文件。\n\n具体要求：\n1. 创建 src/ 目录，放主要代码\n2. 创建 tests/ 目录，放测试文件\n3. 初始化 requirements.txt（包含 fastapi, uvicorn, pytest）\n4. 创建 README.md，包含项目说明和启动命令\n5. 创建 src/main.py 入口文件，包含一个健康检查接口 GET /health\n\n验证方法：uvicorn src.main:app --reload 启动后访问 /health 返回 {status: ok}",
+      "goals_file": "tests/goals/task-001-goals.md",
+      "reference_files": [],
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 5
+    },
+    {
+      "id": "task-002",
+      "name": "实现用户认证模块",
+      "description": "基于 JWT 实现用户注册和登录接口。\n\n具体要求：\n1. 创建 src/auth.py，包含：\n   - POST /register：接收 {email, password}，密码 bcrypt 加密存储\n   - POST /login：验证密码，返回 JWT token\n2. 数据存储用 SQLite（src/db.py）\n3. JWT 密钥从环境变量 JWT_SECRET 读取，默认 'dev-secret'\n4. 在 src/main.py 中注册这些路由\n\n依赖：pip install python-jose[cryptography] passlib[bcrypt] sqlalchemy\n\n验证方法：\n- 注册新用户返回 201\n- 登录成功返回含 access_token 的 JSON\n- 错误密码返回 401",
+      "goals_file": "tests/goals/task-002-goals.md",
+      "reference_files": ["src/main.py"],
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 5
+    },
+    {
+      "id": "task-003",
+      "name": "编写单元测试",
+      "description": "为已实现的功能编写 pytest 单元测试。\n\n具体要求：\n1. 创建 tests/test_health.py：测试 /health 接口\n2. 创建 tests/test_auth.py：测试注册、登录、错误密码场景\n3. 使用 TestClient（FastAPI 内置）进行接口测试\n4. 确保 pytest tests/ 全部通过\n\n验证方法：pytest tests/ -v 输出全绿",
+      "goals_file": "tests/goals/task-003-goals.md",
+      "reference_files": ["src/main.py", "src/auth.py"],
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 5
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# app_spec.txt — 项目规格说明（nonstop-agent 使用）
+#
+# 使用方式：
+#   cp templates/app_spec.txt.example ~/github/my-project/app_spec.txt
+#   编辑后运行：uv run nonstop-agent --project-dir ~/github/my-project
+
+项目名称: MyApp
+
+技术栈:
+- Python 3.12
+- FastAPI + uvicorn
+- SQLite（via SQLAlchemy）
+- pytest
+
+核心功能:
+1. 用户注册和登录（JWT 认证）
+2. TODO 列表 CRUD（创建、查询、更新、删除）
+3. 每个用户只能看到自己的 TODO
+
+API 接口:
+- POST /register — 注册用户 {email, password}
+- POST /login    — 登录，返回 {access_token}
+- GET  /todos    — 获取当前用户的 TODO 列表（需 Bearer token）
+- POST /todos    — 创建 TODO {title, description}
+- PUT  /todos/{id} — 更新 TODO
+- DELETE /todos/{id} — 删除 TODO
+
+目录结构:
+my-app/
+├── src/
+│   ├── main.py       # 入口
+│   ├── auth.py       # 认证逻辑
+│   ├── todos.py      # TODO 业务逻辑
+│   └── db.py         # 数据库模型
+├── tests/
+│   ├── test_auth.py
+│   └── test_todos.py
+├── requirements.txt
+└── README.md
+
+验收标准:
+- pytest tests/ 全部通过
+- README 包含安装和启动说明
+- 所有接口有基本的错误处理（400/401/404/500）

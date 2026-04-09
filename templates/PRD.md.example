@@ -1,0 +1,83 @@
+# PRD — [项目名称]
+
+> 此文件是 codex-ralph 的输入。写好后运行：
+> `scripts/run-ralph.sh --prd-file PRD.md`
+
+## 项目概述
+
+[用1-3句话描述要构建什么，面向谁，解决什么问题]
+
+## 技术栈
+
+- 语言：[e.g., Python 3.12 / TypeScript / Java 21]
+- 框架：[e.g., FastAPI / Next.js / Spring Boot]
+- 数据库：[e.g., PostgreSQL / SQLite / Redis]
+- 其他：[e.g., Docker, GitHub Actions]
+
+## 功能需求（User Stories）
+
+每条 story 是 ralph 的一个独立执行单元，按优先级从高到低排列。
+**写法要具体**：指明文件路径、API 接口、数据结构。
+
+### Story 1：[核心功能]
+
+**背景**：[为什么需要这个]
+
+**验收标准**：
+- [ ] 用户可以 [做某事]
+- [ ] 系统返回 [预期结果]
+- [ ] 错误情况下 [如何处理]
+
+**技术要点**：
+- 涉及文件：`src/xxx.py`
+- 接口：`POST /api/xxx`，请求体：`{field: type}`
+- 相关依赖：`pip install xxx`
+
+---
+
+### Story 2：[第二个功能]
+
+**背景**：...
+
+**验收标准**：
+- [ ] ...
+
+**技术要点**：
+- ...
+
+---
+
+### Story 3：[第三个功能]
+
+...
+
+## 非功能需求
+
+- 性能：[e.g., 接口响应 < 200ms]
+- 测试：[e.g., 核心逻辑需有单元测试]
+- 文档：[e.g., README 需包含启动说明]
+
+## 项目结构（期望）
+
+```
+my-project/
+├── src/
+│   ├── main.py
+│   └── ...
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+## 启动/测试命令
+
+```bash
+# 安装依赖
+pip install -r requirements.txt
+
+# 运行
+python src/main.py
+
+# 测试（ralph 每个 story 完成后会自动运行这些）
+pytest tests/
+```
